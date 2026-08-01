@@ -1,0 +1,33 @@
+===FACTS===
+hostname=web01.zav-mb.loc
+distro=Red Hat Enterprise Linux 9.3 (Plow)
+===SSHD===
+maxauthtries 6
+passwordauthentication yes
+permitrootlogin yes
+port 22
+x11forwarding no
+===SYSCTL===
+net.ipv4.ip_forward = 1
+net.ipv4.conf.all.rp_filter = 1
+kernel.randomize_va_space = 2
+===FILES===
+/etc/passwd|0644|root|root|aaaa1111
+/etc/ssh/sshd_config|0600|root|root|DIFFERENT9
+/etc/sudoers|0440|root|root|cccc3333
+===PACKAGES===
+bash
+coreutils
+httpd
+nmap
+===PORTS===
+tcp/22
+tcp/8080
+===USERS===
+root:0
+alice:1001
+newguy:1005
+===GROUPS===
+root:0
+wheel:10
+===END===

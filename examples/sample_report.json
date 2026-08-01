@@ -1,0 +1,132 @@
+{
+  "schema": "linux-drift.report",
+  "schema_version": "1.0",
+  "generated": "2026-07-31T22:04:36+00:00",
+  "generator": {
+    "tool": "linux-drift",
+    "version": "1.0.0",
+    "build": "2026-07-31.initial"
+  },
+  "watch": [
+    "sshd",
+    "sysctl",
+    "files",
+    "packages",
+    "ports",
+    "users",
+    "groups"
+  ],
+  "baseline_mode": "self",
+  "summary": {
+    "hosts_total": 3,
+    "hosts_reachable": 2,
+    "hosts_failed": 1,
+    "hosts_missing_baseline": 0,
+    "hosts_with_drift": 1,
+    "drift_items": 5,
+    "package_changes": 2,
+    "port_changes": 2
+  },
+  "hosts": [
+    {
+      "host": "web01.zav-mb.loc",
+      "hostname": "web01.zav-mb.loc",
+      "distro": "Red Hat Enterprise Linux 9.3 (Plow)",
+      "reachable": true,
+      "missing_baseline": false,
+      "items": [
+        {
+          "category": "sshd",
+          "item": "maxauthtries",
+          "change": "changed",
+          "was": "4",
+          "now": "6"
+        },
+        {
+          "category": "sshd",
+          "item": "permitrootlogin",
+          "change": "changed",
+          "was": "no",
+          "now": "yes"
+        },
+        {
+          "category": "sysctl",
+          "item": "net.ipv4.ip_forward",
+          "change": "changed",
+          "was": "0",
+          "now": "1"
+        },
+        {
+          "category": "files",
+          "item": "/etc/ssh/sshd_config",
+          "change": "changed",
+          "was": "0600|root|root|bbbb2222",
+          "now": "0600|root|root|DIFFERENT9"
+        },
+        {
+          "category": "users",
+          "item": "newguy",
+          "change": "added",
+          "was": null,
+          "now": "1005"
+        }
+      ],
+      "package_changes": [
+        {
+          "change": "added",
+          "name": "nmap"
+        },
+        {
+          "change": "removed",
+          "name": "telnet-server"
+        }
+      ],
+      "port_changes": [
+        {
+          "change": "opened",
+          "name": "tcp/8080"
+        },
+        {
+          "change": "closed",
+          "name": "tcp/443"
+        }
+      ],
+      "counts": {
+        "items": 5,
+        "packages": 2,
+        "ports": 2,
+        "total": 9
+      }
+    },
+    {
+      "host": "db01.zav-mb.loc",
+      "hostname": "db01.zav-mb.loc",
+      "distro": "Red Hat Enterprise Linux 9.4 (Plow)",
+      "reachable": true,
+      "missing_baseline": false,
+      "items": [],
+      "package_changes": [],
+      "port_changes": [],
+      "counts": {
+        "items": 0,
+        "packages": 0,
+        "ports": 0,
+        "total": 0
+      }
+    },
+    {
+      "host": "app02.zav-mb.loc",
+      "reachable": false,
+      "error": "Connection timed out",
+      "counts": {
+        "items": 0,
+        "packages": 0,
+        "ports": 0,
+        "total": 0
+      }
+    }
+  ],
+  "notes": [
+    "fixture fleet: web01 drifted from baseline, db01 clean, app02 down"
+  ]
+}

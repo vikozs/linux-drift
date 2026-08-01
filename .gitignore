@@ -1,0 +1,20 @@
+# Run artifacts. Baselines and reports describe your fleet's configuration;
+# keep them out of version control.
+drift_baseline.json
+*baseline*.json
+!examples/sample_baseline.json
+drift_report.json
+*report*.json
+!examples/sample_report.json
+drift_report.xlsx
+*.xlsx
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
