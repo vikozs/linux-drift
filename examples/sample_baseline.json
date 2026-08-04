@@ -17,8 +17,8 @@
     "groups"
   ],
   "hosts": {
-    "web01.zav-mb.loc": {
-      "hostname": "web01.zav-mb.loc",
+    "web01.hostname.loc": {
+      "hostname": "web01.hostname.loc",
       "distro": "Red Hat Enterprise Linux 9.3 (Plow)",
       "snapshot": {
         "sshd": {
@@ -58,8 +58,8 @@
         }
       }
     },
-    "db01.zav-mb.loc": {
-      "hostname": "db01.zav-mb.loc",
+    "db01.hostname.loc": {
+      "hostname": "db01.hostname.loc",
       "distro": "Red Hat Enterprise Linux 9.4 (Plow)",
       "snapshot": {
         "sshd": {

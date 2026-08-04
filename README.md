@@ -55,23 +55,23 @@ pip install -r requirements.txt
 Capture a baseline right after hardening:
 
 ```
-python3 linux_drift.py capture -H hosts.txt -u sa.vko \
+python3 linux_drift.py capture -H hosts.txt -u local.user \
     --ask-ssh-pass --sudo-pass-same-as-ssh -o drift_baseline.json
 ```
 
 Later, check for drift and write a report:
 
 ```
-python3 linux_drift.py check -H hosts.txt -u sa.vko \
+python3 linux_drift.py check -H hosts.txt -u local.user \
     --ask-ssh-pass --sudo-pass-same-as-ssh --baseline drift_baseline.json
 ```
 
 Hold the whole fleet to one golden host's configuration:
 
 ```
-python3 linux_drift.py check -H hosts.txt -u sa.vko --ask-ssh-pass \
+python3 linux_drift.py check -H hosts.txt -u local.user --ask-ssh-pass \
     --sudo-pass-same-as-ssh --baseline drift_baseline.json \
-    --golden --golden-host web01.zav-mb.loc
+    --golden --golden-host web01.hostname.loc
 ```
 
 Watch only a subset:

@@ -15,7 +15,7 @@ def fixture(name):
 
 
 def snap(name):
-    _, s = ld.snapshot_from_result(Result("web01.zav-mb.loc", ok=True,
+    _, s = ld.snapshot_from_result(Result("web01.hostname.loc", ok=True,
                                           stdout=fixture(name)))
     return s
 
@@ -134,7 +134,7 @@ def _host_report():
     cur = snap("current_host.txt")
     items, pkgs, ports = ld.diff_snapshots(base, cur, ld.CATEGORIES)
     total = len(items) + len(pkgs) + len(ports)
-    return {"host": "web01.zav-mb.loc", "hostname": "web01.zav-mb.loc",
+    return {"host": "web01.hostname.loc", "hostname": "web01.hostname.loc",
             "distro": "RHEL 9.3", "reachable": True, "missing_baseline": False,
             "items": items, "package_changes": pkgs, "port_changes": ports,
             "counts": {"items": len(items), "packages": len(pkgs),
