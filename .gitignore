@@ -2,6 +2,8 @@
 # keep them out of version control.
 drift_baseline.json
 *baseline*.json
+*.previous
+.drift-*
 !examples/sample_baseline.json
 drift_report.json
 *report*.json

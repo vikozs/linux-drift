@@ -30,4 +30,12 @@ newguy:1005
 ===GROUPS===
 root:0
 wheel:10
+===STATUS===
+SSHD=ok
+SYSCTL=ok
+FILES=ok
+PACKAGES=ok
+PORTS=ok
+USERS=ok
+GROUPS=ok
 ===END===

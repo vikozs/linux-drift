@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "linux-drift"
-version = "1.0.0"
+version = "1.1.0"
 description = "Configuration drift detection for a RHEL 9 fleet. Capture a baseline of sshd/sysctl/files/packages/ports/users, then report what moved. Read-only."
 readme = "README.md"
 requires-python = ">=3.9"
